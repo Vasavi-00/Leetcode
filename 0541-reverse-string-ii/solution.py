@@ -1,14 +1,12 @@
 class Solution:
     def reverseStr(self, s: str, k: int) -> str:
-        n=len(s)
-        new_str=""
-        for i in range(0,n,k):
-            if i==0:
-                new_str+=s[i+k-1::-1]
-            elif (i/2)%k==0:
-                new_str+=s[i+k-1:i-1:-1]
-            else:
-                new_str+=s[i:i+k]
-        return new_str        
-                
+        s = list(s)
+        for i in range(0,len(s),2*k):
+            l = i
+            r = min(i+k-1,len(s)-1)
+            while l<r:
+                s[l],s[r]=s[r],s[l]
+                l+=1
+                r-=1
+        return ''.join(s)
         
