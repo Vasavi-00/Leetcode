@@ -4,14 +4,14 @@ class Solution:
         high = sum(weights)
         while low<high:
             mid = (low+high)//2
-            days_needed= 1
+            days_needed = 1
             load_capacity = 0
-            for weight in weights:
-                if load_capacity+weight>mid:
-                    days_needed+=1
-                    load_capacity = weight
+            for weigh in weights:
+                if load_capacity+weigh>mid:
+                    days_needed += 1
+                    load_capacity = weigh
                 else:
-                    load_capacity+=weight
+                    load_capacity+=weigh
             if days_needed>days:
                 low = mid+1
             else:
