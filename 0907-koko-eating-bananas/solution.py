@@ -4,12 +4,11 @@ class Solution:
         high = max(piles)
         while low<high:
             mid = (low+high)//2
-            hours = 0
+            total_hours = 0
             for pile in piles:
-                hours+=(pile+mid-1)//mid
-            if hours>h:
-                low = mid+1
-            else:
+                total_hours+=(pile+mid-1)//mid
+            if total_hours<=h:
                 high = mid
+            else:
+                low = mid+1
         return low
-        
