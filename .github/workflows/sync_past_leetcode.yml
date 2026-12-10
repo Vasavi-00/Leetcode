@@ -1,5 +1,6 @@
 name: Backfill LeetCode
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
 jobs:
   backfill:
     runs-on: ubuntu-latest
